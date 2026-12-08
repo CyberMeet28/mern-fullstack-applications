@@ -1,0 +1,23 @@
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #1e293b;
+    color: white;
+}
+
+.navbar button {
+    background: #dc2626;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
