@@ -12,6 +12,7 @@ const postRoutes = require("./routes/postRoutes");
 const productRoutes = require("./routes/productRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
+const noteRoutes = require("./routes/noteRoutes");
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use("/api/posts", postRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/expenses", expenseRoutes);
+app.use("/api/notes", noteRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");

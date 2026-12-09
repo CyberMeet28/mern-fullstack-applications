@@ -1,0 +1,257 @@
+.notes-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.notes-form-card {
+    padding: 22px;
+}
+
+.notes-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.notes-form-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.notes-form-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.notes-form-footer {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.notes-pin-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface-muted);
+    border: 1px solid var(--ui-border);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ui-ink-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.notes-pin-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ui-accent);
+    cursor: pointer;
+}
+
+.notes-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.notes-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.notes-search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+}
+
+.notes-search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--ui-ink-muted);
+    pointer-events: none;
+}
+
+.notes-search-input {
+    padding-left: 38px !important;
+    padding-right: 36px !important;
+}
+
+.notes-search-clear {
+    position: absolute;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--ui-ink-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notes-search-clear:hover {
+    background: var(--ui-bg-subtle);
+    color: var(--ui-ink);
+}
+
+.notes-meta-summary {
+    font-family: var(--ui-font-mono);
+    font-size: 13px;
+    color: var(--ui-ink-muted);
+    display: flex;
+    gap: 6px;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+}
+
+.note-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform var(--ui-dur-med) var(--ui-ease-out), box-shadow var(--ui-dur-med) var(--ui-ease-out), border-color var(--ui-dur-fast) ease;
+}
+
+.note-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow-md);
+}
+
+.note-card.is-pinned {
+    border-color: #d97706;
+    border-top: 3px solid var(--ui-accent);
+    background: #fffdf8;
+}
+
+.note-card.is-editing {
+    border-color: var(--ui-primary);
+    box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.16);
+}
+
+.note-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.note-card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.note-pin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--ui-accent-soft);
+    color: #92400e;
+    text-transform: uppercase;
+}
+
+.note-card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.note-pin-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--ui-ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color var(--ui-dur-fast) ease, color var(--ui-dur-fast) ease, border-color var(--ui-dur-fast) ease;
+}
+
+.note-pin-btn:hover {
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+}
+
+.note-pin-btn.is-active {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #ffffff;
+}
+
+.note-card-content {
+    margin: 0;
+    flex: 1;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ui-ink-secondary);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-card-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--ui-bg-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.note-card-date {
+    font-family: var(--ui-font-mono);
+    font-size: 12px;
+    color: var(--ui-ink-muted);
+}
+
+.note-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.note-delete-btn:hover {
+    background: var(--ui-danger-soft) !important;
+    color: var(--ui-danger) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .note-card {
+        transition: none !important;
+    }
+}

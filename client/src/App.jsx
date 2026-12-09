@@ -29,6 +29,7 @@ import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import AdminProducts from "./pages/AdminProducts";
 import ExpenseDashboard from "./pages/ExpenseDashboard";
+import NotesPage from "./pages/NotesPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -136,6 +137,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <ExpenseDashboard />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/notes"
+                                element={
+                                    <ProtectedRoute>
+                                        <NotesPage />
                                     </ProtectedRoute>
                                 }
                             />
