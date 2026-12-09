@@ -13,6 +13,8 @@ const productRoutes = require("./routes/productRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const noteRoutes = require("./routes/noteRoutes");
+const contactRoutes = require("./routes/contactRoutes");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -44,16 +46,13 @@ app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/notes", noteRoutes);
+app.use("/api/contacts", contactRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");
 });
 
-app.use((err, req, res, next) => {
-    res.status(400).json({
-        message: err.message
-    });
-});
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 

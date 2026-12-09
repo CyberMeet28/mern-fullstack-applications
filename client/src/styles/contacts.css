@@ -1,0 +1,229 @@
+.contacts-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contacts-form-card {
+    padding: 22px;
+}
+
+.contacts-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.contacts-form-head h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.contacts-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.contacts-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.contacts-input-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--ui-ink-muted);
+    pointer-events: none;
+}
+
+.contacts-input-padded {
+    padding-left: 38px !important;
+}
+
+.contacts-form-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.contacts-list-card {
+    overflow: hidden;
+}
+
+.contacts-list-toolbar {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--ui-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.contacts-list-toolbar h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.contacts-search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    align-items: center;
+}
+
+.contacts-empty {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--ui-ink-muted);
+}
+
+.contacts-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.contacts-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.contacts-table th {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ui-ink-muted);
+    background: var(--ui-surface-muted);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.contacts-table td {
+    padding: 14px 20px;
+    font-size: 14.5px;
+    border-bottom: 1px solid var(--ui-bg-subtle);
+    vertical-align: middle;
+}
+
+.contacts-table tbody tr {
+    transition: background-color var(--ui-dur-fast) ease;
+}
+
+.contacts-table tbody tr:hover {
+    background: var(--ui-surface-muted);
+}
+
+.contacts-table tbody tr.is-editing-row {
+    background: var(--ui-primary-soft);
+}
+
+.contacts-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.contact-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-initial {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary);
+    font-family: var(--ui-font-heading);
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-name-text {
+    font-weight: 600;
+    color: var(--ui-ink);
+}
+
+.contact-email-cell {
+    color: var(--ui-ink-secondary);
+    overflow-wrap: anywhere;
+}
+
+.contact-phone-cell {
+    font-family: var(--ui-font-mono);
+    font-size: 13.5px;
+    color: var(--ui-ink-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.contacts-actions-col {
+    text-align: right;
+}
+
+.contacts-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.contacts-delete-btn:hover {
+    background: var(--ui-danger-soft) !important;
+    color: var(--ui-danger) !important;
+}
+
+@media (max-width: 720px) {
+    .contacts-table thead {
+        display: none;
+    }
+
+    .contacts-table,
+    .contacts-table tbody,
+    .contacts-table tr,
+    .contacts-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .contacts-table tr {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--ui-border);
+    }
+
+    .contacts-table td {
+        padding: 6px 0;
+        border-bottom: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .contacts-table td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ui-ink-muted);
+        text-transform: uppercase;
+    }
+
+    .contacts-actions-cell::before {
+        display: none;
+    }
+
+    .contacts-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 6px;
+    }
+}
