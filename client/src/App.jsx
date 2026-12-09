@@ -5,18 +5,23 @@ import {
     Navigate
 } from "react-router-dom";
 
+import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./context/ToastContext";
+import { CartProvider } from "./context/CartContext";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import MainHome from "./pages/MainHome";
+import AuthSystemPage from "./pages/AuthSystemPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
 
 import Home from "./pages/Home";
 import PostDetail from "./pages/PostDetail";
 import CreatePost from "./pages/CreatePost";
 import EditPost from "./pages/EditPost";
 
-import { CartProvider } from "./context/CartContext";
-import AdminRoute from "./components/AdminRoute";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -25,6 +30,7 @@ import MyOrders from "./pages/MyOrders";
 import AdminProducts from "./pages/AdminProducts";
 import ExpenseDashboard from "./pages/ExpenseDashboard";
 
+import "./styles/design-system.css";
 import "./App.css";
 import "./Blog.css";
 import "./ECommerce.css";
@@ -32,72 +38,112 @@ import "./Expense.css";
 
 function App() {
     return (
-        <CartProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route
-                        path="/"
-                        element={<Navigate to="/login" />}
-                    />
+        <AuthProvider>
+            <ToastProvider>
+                <CartProvider>
+                    <BrowserRouter>
+                        <Routes>
+                            <Route
+                                path="/"
+                                element={
+                                    <ProtectedRoute>
+                                        <MainHome />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/register" element={<Register />} />
+                            <Route path="/home" element={<Navigate to="/" replace />} />
 
-                    <Route path="/login" element={<Login />} />
+                            <Route path="/register" element={<Register />} />
 
-                    <Route path="/dashboard" element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    } />
+                            <Route path="/login" element={<Login />} />
 
-                    <Route path="/blog" element={<Home />} />
+                            <Route
+                                path="/auth-system"
+                                element={
+                                    <ProtectedRoute>
+                                        <AuthSystemPage />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/blog/:id" element={<PostDetail />} />
+                            <Route
+                                path="/dashboard"
+                                element={
+                                    <ProtectedRoute>
+                                        <Dashboard />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/blog/create" element={
-                        <ProtectedRoute>
-                            <CreatePost />
-                        </ProtectedRoute>
-                    } />
+                            <Route path="/blog" element={<Home />} />
 
-                    <Route path="/blog/edit/:id" element={
-                        <ProtectedRoute>
-                            <EditPost />
-                        </ProtectedRoute>
-                    } />
+                            <Route path="/blog/:id" element={<PostDetail />} />
 
-                    <Route path="/shop" element={<Products />} />
+                            <Route
+                                path="/blog/create"
+                                element={
+                                    <ProtectedRoute>
+                                        <CreatePost />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/shop/:id" element={<ProductDetail />} />
+                            <Route
+                                path="/blog/edit/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <EditPost />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/cart" element={<Cart />} />
+                            <Route path="/shop" element={<Products />} />
 
-                    <Route path="/checkout" element={
-                        <ProtectedRoute>
-                            <Checkout />
-                        </ProtectedRoute>
-                    } />
+                            <Route path="/shop/:id" element={<ProductDetail />} />
 
-                    <Route path="/orders" element={
-                        <ProtectedRoute>
-                            <MyOrders />
-                        </ProtectedRoute>
-                    } />
+                            <Route path="/cart" element={<Cart />} />
 
-                    <Route path="/admin/products" element={
-                        <AdminRoute>
-                            <AdminProducts />
-                        </AdminRoute>
-                    } />
+                            <Route
+                                path="/checkout"
+                                element={
+                                    <ProtectedRoute>
+                                        <Checkout />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                    <Route path="/expenses" element={
-                        <ProtectedRoute>
-                            <ExpenseDashboard />
-                        </ProtectedRoute>
-                    } />
-                </Routes>
-            </BrowserRouter>
-        </CartProvider>
+                            <Route
+                                path="/orders"
+                                element={
+                                    <ProtectedRoute>
+                                        <MyOrders />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/admin/products"
+                                element={
+                                    <AdminRoute>
+                                        <AdminProducts />
+                                    </AdminRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/expenses"
+                                element={
+                                    <ProtectedRoute>
+                                        <ExpenseDashboard />
+                                    </ProtectedRoute>
+                                }
+                            />
+                        </Routes>
+                    </BrowserRouter>
+                </CartProvider>
+            </ToastProvider>
+        </AuthProvider>
     );
 }
 

@@ -21,3 +21,48 @@ a {
     color: #2563eb;
     text-decoration: none;
 }
+
+/* Task-scoped bar enhancements for preserved existing tasks */
+.blog-navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.blog-navbar-brand h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.nav-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+}
+
+.nav-back-home:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.blog-navbar button {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.blog-navbar button:hover {
+    background: #b91c1c;
+}

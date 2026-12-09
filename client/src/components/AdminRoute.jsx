@@ -1,37 +1,29 @@
-import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
-import api from "../api";
+import { useAuth } from "../context/AuthContext";
 
 function AdminRoute({ children }) {
-    const token = localStorage.getItem("token");
-    const [status, setStatus] = useState(token ? "loading" : "unauthenticated");
+    const { token, user, loading } = useAuth();
 
-    useEffect(() => {
-        if (!token) return;
-
-        api.get("/auth/me")
-            .then(res => {
-                if (res.data.role === "admin") {
-                    setStatus("allowed");
-                } else {
-                    setStatus("forbidden");
-                }
-            })
-            .catch(() => {
-                localStorage.removeItem("token");
-                setStatus("unauthenticated");
-            });
-    }, [token]);
-
-    if (status === "loading") {
-        return <p style={{ textAlign: "center", marginTop: "40px" }}>Loading...</p>;
-    }
-
-    if (status === "unauthenticated") {
+    if (!token) {
         return <Navigate to="/login" replace />;
     }
 
-    if (status === "forbidden") {
+    if (loading && !user) {
+        return (
+            <div className="ui-shell">
+                <div className="ui-loading-box">
+                    <span className="ui-spinner ui-spinner-dark" aria-hidden="true" />
+                    <span>Checking admin access...</span>
+                </div>
+            </div>
+        );
+    }
+
+    if (!user) {
+        return <Navigate to="/login" replace />;
+    }
+
+    if (user.role !== "admin") {
         return <Navigate to="/shop" replace />;
     }
 
