@@ -39,6 +39,7 @@ import FeedbackPage from "./pages/FeedbackPage";
 import EventsPage from "./pages/EventsPage";
 import EventDetailPage from "./pages/EventDetailPage";
 import QuizPage from "./pages/QuizPage";
+import JobsPage from "./pages/JobsPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -236,6 +237,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <QuizPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/jobs"
+                                element={
+                                    <ProtectedRoute>
+                                        <JobsPage />
                                     </ProtectedRoute>
                                 }
                             />
