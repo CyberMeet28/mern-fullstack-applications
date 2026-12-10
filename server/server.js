@@ -22,6 +22,7 @@ const studentRoutes = require("./routes/studentRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const libraryRoutes = require("./routes/libraryRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -124,6 +125,7 @@ app.use("/api/students", studentRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/library", libraryRoutes);
 app.use("/api/feedback", feedbackRoutes);
+app.use("/api/events", eventRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");

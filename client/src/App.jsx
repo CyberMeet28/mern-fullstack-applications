@@ -36,6 +36,8 @@ import StudentsPage from "./pages/StudentsPage";
 import ChatPage from "./pages/ChatPage";
 import LibraryPage from "./pages/LibraryPage";
 import FeedbackPage from "./pages/FeedbackPage";
+import EventsPage from "./pages/EventsPage";
+import EventDetailPage from "./pages/EventDetailPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -206,6 +208,24 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <FeedbackPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/events"
+                                element={
+                                    <ProtectedRoute>
+                                        <EventsPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/events/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <EventDetailPage />
                                     </ProtectedRoute>
                                 }
                             />
