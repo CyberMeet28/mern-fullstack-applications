@@ -34,6 +34,7 @@ import ContactsPage from "./pages/ContactsPage";
 import ProfilePage from "./pages/ProfilePage";
 import StudentsPage from "./pages/StudentsPage";
 import ChatPage from "./pages/ChatPage";
+import LibraryPage from "./pages/LibraryPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -186,6 +187,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <ChatPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/library"
+                                element={
+                                    <ProtectedRoute>
+                                        <LibraryPage />
                                     </ProtectedRoute>
                                 }
                             />
