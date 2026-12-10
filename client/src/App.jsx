@@ -38,6 +38,7 @@ import LibraryPage from "./pages/LibraryPage";
 import FeedbackPage from "./pages/FeedbackPage";
 import EventsPage from "./pages/EventsPage";
 import EventDetailPage from "./pages/EventDetailPage";
+import QuizPage from "./pages/QuizPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -226,6 +227,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <EventDetailPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/quiz"
+                                element={
+                                    <ProtectedRoute>
+                                        <QuizPage />
                                     </ProtectedRoute>
                                 }
                             />

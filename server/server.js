@@ -23,6 +23,7 @@ const chatRoutes = require("./routes/chatRoutes");
 const libraryRoutes = require("./routes/libraryRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
 const eventRoutes = require("./routes/eventRoutes");
+const quizRoutes = require("./routes/quizRoutes");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -126,6 +127,7 @@ app.use("/api/chat", chatRoutes);
 app.use("/api/library", libraryRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/quiz", quizRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");
