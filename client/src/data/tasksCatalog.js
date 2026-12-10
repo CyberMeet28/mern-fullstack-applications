@@ -20,40 +20,40 @@ export const EXISTING_TASKS = [
     {
         number: "01",
         title: "Todo App",
-        topic: "CRUD & State",
-        description: "Create, complete, edit, and remove daily tasks backed by MongoDB and Express REST routes.",
+        topic: "CRUD",
+        description: "Add, edit, complete and delete daily tasks.",
         route: "/dashboard",
         icon: CheckSquare
     },
     {
         number: "02",
-        title: "User Authentication System",
-        topic: "JWT & RBAC",
-        description: "Inspect active JWT session state, verify protected /auth/me endpoints, and review role permissions.",
+        title: "User Authentication",
+        topic: "JWT & Roles",
+        description: "Check active login session and role details.",
         route: "/auth-system",
         icon: ShieldCheck
     },
     {
         number: "03",
         title: "Blog App",
-        topic: "Relations & Uploads",
-        description: "Browse, search, paginate, publish, and edit posts with Multer image uploads and ownership rules.",
+        topic: "Posts & Images",
+        description: "Read, search, create and edit blog posts.",
         route: "/blog",
         icon: FileText
     },
     {
         number: "04",
         title: "Mini E-Commerce",
-        topic: "Context & Orders",
-        description: "Filter products, manage cart context, place verified orders, and manage catalog items as admin.",
+        topic: "Shop & Orders",
+        description: "Browse products, manage cart and place orders.",
         route: "/shop",
         icon: ShoppingBag
     },
     {
         number: "05",
-        title: "Expense Tracker with Dashboard",
-        topic: "Aggregation & Charts",
-        description: "Track income and expenses with date/category filters and MongoDB aggregation charts.",
+        title: "Expense Tracker",
+        topic: "Charts & Summary",
+        description: "Track income, expenses and monthly charts.",
         route: "/expenses",
         icon: Wallet
     }
@@ -61,92 +61,82 @@ export const EXISTING_TASKS = [
 
 export const NEW_TASKS = [
     {
-        number: "06",
         pdfTask: "PDF Task 1",
         title: "Notes App",
         topic: "Custom Hooks",
-        description: "Create, edit, search, and pin important notes using a reusable custom React hook.",
+        description: "Create, edit, search and pin notes.",
         route: "/notes",
         icon: StickyNote
     },
     {
-        number: "07",
         pdfTask: "PDF Task 2",
         title: "Contact Manager",
-        topic: "Validation & Errors",
-        description: "Store and manage contacts with strict schema validators, inline errors, and centralized error handling.",
+        topic: "Validation",
+        description: "Add, search, edit and delete contacts.",
         route: "/contacts",
         icon: Users
     },
     {
-        number: "08",
         pdfTask: "PDF Task 3",
         title: "User Profile",
-        topic: "Multer & Passwords",
-        description: "View and update account details, upload a JPG/PNG avatar up to 2 MB, and change your password.",
+        topic: "Avatar Upload",
+        description: "Update profile info, photo and password.",
         route: "/profile",
         icon: UserCog
     },
     {
-        number: "09",
         pdfTask: "PDF Task 4",
         title: "Student Management",
         topic: "Roles & Pagination",
-        description: "Search, sort, and paginate student records (10 per page) with admin-only write enforcement.",
+        description: "Search, sort and manage student records.",
         route: "/students",
         icon: GraduationCap
     },
     {
-        number: "10",
         pdfTask: "PDF Task 5",
         title: "Simple Chat App",
-        topic: "Socket.IO Real-Time",
-        description: "Exchange real-time messages across tabs with persistent MongoDB history and duplicate prevention.",
+        topic: "Socket.IO",
+        description: "Send and receive live chat messages.",
         route: "/chat",
         icon: MessageSquare
     },
     {
-        number: "11",
         pdfTask: "PDF Task 6",
         title: "Library Management",
-        topic: "Populate & Stock",
-        description: "Manage book inventory, issue books to students with atomic copy counts, and track returns.",
+        topic: "Books & Issue",
+        description: "Manage books, issues and returns.",
         route: "/library",
         icon: BookOpen
     },
     {
-        number: "12",
         pdfTask: "PDF Task 7",
         title: "Feedback and Rating",
-        topic: "MongoDB Aggregation",
-        description: "Submit 1 to 5 star ratings with comments, filter reviews, and compute live server averages.",
+        topic: "Reviews",
+        description: "Submit ratings, comments and view averages.",
         route: "/feedback",
         icon: Star
     },
     {
-        number: "13",
         pdfTask: "PDF Task 8",
         title: "Event Registration",
-        topic: "Seat Limits & Router",
-        description: "Explore upcoming events, inspect details, and register with duplicate email and seat limits.",
+        topic: "Events",
+        description: "Browse events and book available seats.",
         route: "/events",
         icon: CalendarCheck
     },
     {
-        number: "14",
         pdfTask: "PDF Task 9",
         title: "Quiz App",
-        topic: "Server-Side Scoring",
-        description: "Answer one question at a time with secure backend answer verification and score calculation.",
+        topic: "Quiz & Score",
+        description: "Answer questions and check your score.",
         route: "/quiz",
         icon: HelpCircle
     },
     {
-        number: "15",
         pdfTask: "PDF Task 10",
         title: "Job Application Tracker",
-        topic: "Enums & Filtering",
-        description: "Track job applications across Applied, Interview, Selected, and Rejected stages with live counts.",
+        topic: "Job Status",
+        description: "Track job applications and interview status.",
         route: "/jobs",
         icon: Briefcase
     }

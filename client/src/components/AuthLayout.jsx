@@ -1,81 +1,97 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Layers, ShieldCheck, Database, Radio } from "lucide-react";
+import { Layers } from "lucide-react";
 
 function AuthLayout({ mode, children }) {
     const isLogin = mode === "login";
+    const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+    const handleSceneMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        setTilt({
+            x: Number((-py * 18).toFixed(2)),
+            y: Number((px * 22).toFixed(2))
+        });
+    };
+
+    const resetSceneTilt = () => {
+        setTilt({ x: 0, y: 0 });
+    };
 
     return (
         <div className="ui-shell auth-split">
-            <aside className="auth-showcase" aria-label="Application overview">
-                <div className="auth-showcase-accent-bar" aria-hidden="true" />
+            <aside
+                className="auth-showcase"
+                aria-label="MERN visual"
+                onMouseMove={handleSceneMove}
+                onMouseLeave={resetSceneTilt}
+            >
+                <div className="auth-orb auth-orb-1" aria-hidden="true" />
+                <div className="auth-orb auth-orb-2" aria-hidden="true" />
+                <div className="auth-orb auth-orb-3" aria-hidden="true" />
                 <div className="auth-grid-bg" aria-hidden="true" />
 
                 <div className="auth-brand">
                     <span className="auth-brand-mark" aria-hidden="true">
-                        <Layers size={20} strokeWidth={1.9} />
+                        <Layers size={20} strokeWidth={2} />
                     </span>
-                    <div>
-                        <span className="auth-brand-name">MERN Practical Hub</span>
-                        <span className="auth-brand-tag">15 Fullstack Modules</span>
-                    </div>
+                    <span className="auth-brand-name">MERN App</span>
                 </div>
 
-                <div className="auth-showcase-body">
-                    <p className="auth-eyebrow">MongoDB · Express · React · Node</p>
-                    <h1 className="auth-showcase-title">
-                        Practical MERN architecture, organized in one workspace.
-                    </h1>
-                    <p className="auth-showcase-copy">
-                        Sign in to access all five foundational apps alongside ten full-stack modules covering custom hooks, validation, uploads, roles, real-time sockets, and server-side scoring.
-                    </p>
+                <div className="auth-3d-stage">
+                    <div
+                        className="auth-3d-rig"
+                        style={{
+                            transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+                        }}
+                    >
+                        <div className="auth-orbit-ring auth-orbit-ring-outer" aria-hidden="true" />
+                        <div className="auth-orbit-ring auth-orbit-ring-inner" aria-hidden="true" />
 
-                    <ul className="auth-capabilities">
-                        <li className="auth-capability-item">
-                            <ShieldCheck size={18} className="auth-capability-icon" aria-hidden="true" />
-                            <div>
-                                <span className="auth-capability-title">JWT & Role-Based Security</span>
-                                <span className="auth-capability-desc">Protected endpoints with bcrypt password hashing and admin guards.</span>
-                            </div>
-                        </li>
-                        <li className="auth-capability-item">
-                            <Database size={18} className="auth-capability-icon" aria-hidden="true" />
-                            <div>
-                                <span className="auth-capability-title">Mongoose Models & Aggregation</span>
-                                <span className="auth-capability-desc">Schema validation, populate relations, pagination, and pipelines.</span>
-                            </div>
-                        </li>
-                        <li className="auth-capability-item">
-                            <Radio size={18} className="auth-capability-icon" aria-hidden="true" />
-                            <div>
-                                <span className="auth-capability-title">Live Updates & Uploads</span>
-                                <span className="auth-capability-desc">Real-time Socket.IO messaging and Multer image storage.</span>
-                            </div>
-                        </li>
-                    </ul>
+                        <div className="auth-cube" aria-hidden="true">
+                            <div className="auth-cube-face auth-cube-front">M</div>
+                            <div className="auth-cube-face auth-cube-back">E</div>
+                            <div className="auth-cube-face auth-cube-right">R</div>
+                            <div className="auth-cube-face auth-cube-left">N</div>
+                            <div className="auth-cube-face auth-cube-top">API</div>
+                            <div className="auth-cube-face auth-cube-bottom">DB</div>
+                        </div>
+
+                        <div className="auth-float-chip auth-chip-m">MongoDB</div>
+                        <div className="auth-float-chip auth-chip-e">Express</div>
+                        <div className="auth-float-chip auth-chip-r">React</div>
+                        <div className="auth-float-chip auth-chip-n">Node.js</div>
+                    </div>
+
+                    <h1 className="auth-showcase-title">MERN Stack Apps</h1>
                 </div>
 
                 <div className="auth-showcase-footer">
-                    <span>Single-directory task navigation</span>
-                    <span>REST API + Socket.IO</span>
+                    <span>MongoDB</span>
+                    <span>Express</span>
+                    <span>React</span>
+                    <span>Node.js</span>
                 </div>
             </aside>
 
             <main className="auth-form-side">
-                <section className="auth-card" aria-label={isLogin ? "Sign in form" : "Create account form"}>
+                <section className="auth-card" aria-label={isLogin ? "Login form" : "Register form"}>
                     <nav className="auth-mode-tabs" aria-label="Authentication mode">
                         <Link
                             to="/login"
                             className={`auth-mode-tab${isLogin ? " is-active" : ""}`}
                             aria-current={isLogin ? "page" : undefined}
                         >
-                            Sign In
+                            Login
                         </Link>
                         <Link
                             to="/register"
                             className={`auth-mode-tab${!isLogin ? " is-active" : ""}`}
                             aria-current={!isLogin ? "page" : undefined}
                         >
-                            Create Account
+                            Register
                         </Link>
                     </nav>
 

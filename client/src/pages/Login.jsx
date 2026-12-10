@@ -30,9 +30,9 @@ function Login() {
         const errors = {};
         const trimmedEmail = nextEmail.trim();
         if (!trimmedEmail) {
-            errors.email = "Email address is required.";
+            errors.email = "Email is required.";
         } else if (!EMAIL_REGEX.test(trimmedEmail)) {
-            errors.email = "Enter a valid email address.";
+            errors.email = "Enter a valid email.";
         }
 
         if (!nextPassword) {
@@ -84,10 +84,10 @@ function Login() {
             });
 
             loginUser(res.data.token, res.data.user);
-            showToast(`Welcome back, ${res.data.user?.name || "User"}`, "success");
+            showToast(`Welcome, ${res.data.user?.name || "User"}`, "success");
             navigate("/", { replace: true });
         } catch (err) {
-            setServerError(err.response?.data?.message || "Unable to sign in. Check your credentials.");
+            setServerError(err.response?.data?.message || "Invalid email or password.");
         } finally {
             setSubmitting(false);
         }
@@ -95,8 +95,7 @@ function Login() {
 
     return (
         <AuthLayout mode="login">
-            <h2 className="auth-heading">Welcome back</h2>
-            <p className="auth-subheading">Sign in with your account credentials to open the task hub.</p>
+            <h2 className="auth-heading">Login</h2>
 
             <form className="auth-form-fields" onSubmit={handleSubmit} noValidate>
                 {serverError && (
@@ -108,7 +107,7 @@ function Login() {
 
                 <div className="ui-field">
                     <label className="ui-label" htmlFor="login-email">
-                        Email Address <span className="ui-required" aria-hidden="true">*</span>
+                        Email <span className="ui-required" aria-hidden="true">*</span>
                     </label>
                     <div className="auth-input-wrap">
                         <span className="auth-input-icon" aria-hidden="true">
@@ -146,7 +145,7 @@ function Login() {
                             id="login-password"
                             type={showPassword ? "text" : "password"}
                             autoComplete="current-password"
-                            placeholder="Enter your password"
+                            placeholder="Enter password"
                             className={`ui-input auth-input-padded auth-input-password${fieldErrors.password ? " is-invalid" : ""}`}
                             value={password}
                             onChange={(e) => handlePasswordChange(e.target.value)}
@@ -183,11 +182,11 @@ function Login() {
                     {submitting ? (
                         <>
                             <span className="ui-spinner" aria-hidden="true" />
-                            <span>Signing in...</span>
+                            <span>Logging in...</span>
                         </>
                     ) : (
                         <>
-                            <span>Sign In</span>
+                            <span>Login</span>
                             <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
                         </>
                     )}
@@ -195,7 +194,7 @@ function Login() {
             </form>
 
             <p className="auth-switch-note">
-                New here? <Link to="/register">Create an account</Link>
+                Don't have an account? <Link to="/register">Register</Link>
             </p>
         </AuthLayout>
     );

@@ -30,16 +30,16 @@ function Register() {
     const validate = (nextName, nextEmail, nextPassword) => {
         const errors = {};
         if (!nextName.trim()) {
-            errors.name = "Full name is required.";
+            errors.name = "Name is required.";
         } else if (nextName.trim().length < 2) {
             errors.name = "Name must be at least 2 characters.";
         }
 
         const trimmedEmail = nextEmail.trim();
         if (!trimmedEmail) {
-            errors.email = "Email address is required.";
+            errors.email = "Email is required.";
         } else if (!EMAIL_REGEX.test(trimmedEmail)) {
-            errors.email = "Enter a valid email address.";
+            errors.email = "Enter a valid email.";
         }
 
         if (!nextPassword) {
@@ -103,10 +103,10 @@ function Register() {
                 password
             });
 
-            showToast("Account created! Please sign in.", "success");
+            showToast("Account created! Please login.", "success");
             navigate("/login");
         } catch (err) {
-            setServerError(err.response?.data?.message || "Registration failed. Please try again.");
+            setServerError(err.response?.data?.message || "Registration failed.");
         } finally {
             setSubmitting(false);
         }
@@ -114,8 +114,7 @@ function Register() {
 
     return (
         <AuthLayout mode="register">
-            <h2 className="auth-heading">Create your account</h2>
-            <p className="auth-subheading">Register a user account to explore all 15 MERN practical modules.</p>
+            <h2 className="auth-heading">Register</h2>
 
             <form className="auth-form-fields" onSubmit={handleSubmit} noValidate>
                 {serverError && (
@@ -127,7 +126,7 @@ function Register() {
 
                 <div className="ui-field">
                     <label className="ui-label" htmlFor="register-name">
-                        Full Name <span className="ui-required" aria-hidden="true">*</span>
+                        Name <span className="ui-required" aria-hidden="true">*</span>
                     </label>
                     <div className="auth-input-wrap">
                         <span className="auth-input-icon" aria-hidden="true">
@@ -137,7 +136,7 @@ function Register() {
                             id="register-name"
                             type="text"
                             autoComplete="name"
-                            placeholder="Aarav Mehta"
+                            placeholder="Enter your name"
                             className={`ui-input auth-input-padded${fieldErrors.name ? " is-invalid" : ""}`}
                             value={name}
                             onChange={(e) => handleNameChange(e.target.value)}
@@ -155,7 +154,7 @@ function Register() {
 
                 <div className="ui-field">
                     <label className="ui-label" htmlFor="register-email">
-                        Email Address <span className="ui-required" aria-hidden="true">*</span>
+                        Email <span className="ui-required" aria-hidden="true">*</span>
                     </label>
                     <div className="auth-input-wrap">
                         <span className="auth-input-icon" aria-hidden="true">
@@ -193,13 +192,13 @@ function Register() {
                             id="register-password"
                             type={showPassword ? "text" : "password"}
                             autoComplete="new-password"
-                            placeholder="At least 6 characters"
+                            placeholder="Min 6 characters"
                             className={`ui-input auth-input-padded auth-input-password${fieldErrors.password ? " is-invalid" : ""}`}
                             value={password}
                             onChange={(e) => handlePasswordChange(e.target.value)}
                             onBlur={() => handleBlur("password")}
                             aria-invalid={Boolean(fieldErrors.password)}
-                            aria-describedby={fieldErrors.password ? "register-password-error" : "register-password-hint"}
+                            aria-describedby={fieldErrors.password ? "register-password-error" : undefined}
                         />
                         <button
                             type="button"
@@ -215,13 +214,9 @@ function Register() {
                             )}
                         </button>
                     </div>
-                    {fieldErrors.password ? (
+                    {fieldErrors.password && (
                         <p id="register-password-error" className="ui-field-error" role="alert">
                             {fieldErrors.password}
-                        </p>
-                    ) : (
-                        <p id="register-password-hint" className="ui-field-hint">
-                            Stored securely as a bcrypt hash on the server.
                         </p>
                     )}
                 </div>
@@ -234,19 +229,19 @@ function Register() {
                     {submitting ? (
                         <>
                             <span className="ui-spinner" aria-hidden="true" />
-                            <span>Creating account...</span>
+                            <span>Creating...</span>
                         </>
                     ) : (
                         <>
                             <UserPlus size={17} strokeWidth={2} aria-hidden="true" />
-                            <span>Create Account</span>
+                            <span>Register</span>
                         </>
                     )}
                 </button>
             </form>
 
             <p className="auth-switch-note">
-                Already registered? <Link to="/login">Sign in</Link>
+                Already have an account? <Link to="/login">Login</Link>
             </p>
         </AuthLayout>
     );
