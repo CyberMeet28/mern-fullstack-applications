@@ -74,11 +74,95 @@ io.use((socket, next) => {
     }
 });
 
+const groupMembers = new Map();
+
+const getGroupMembersList = (groupId) => {
+    const membersMap = groupMembers.get(groupId);
+    if (!membersMap) return [];
+    return Array.from(new Set(Array.from(membersMap.values()).map(m => m.username)));
+};
+
+const leaveCurrentGroup = (socket) => {
+    const prevGroupId = socket.data.groupId;
+    if (!prevGroupId) return;
+
+    socket.leave(prevGroupId);
+    const membersMap = groupMembers.get(prevGroupId);
+    if (membersMap) {
+        membersMap.delete(socket.id);
+        if (membersMap.size === 0) {
+            groupMembers.delete(prevGroupId);
+        }
+    }
+
+    if (socket.data.username) {
+        socket.to(prevGroupId).emit("chat:stop_typing", {
+            groupId: prevGroupId,
+            username: socket.data.username
+        });
+    }
+
+    io.to(prevGroupId).emit("chat:members", {
+        groupId: prevGroupId,
+        members: getGroupMembersList(prevGroupId)
+    });
+
+    socket.data.groupId = null;
+};
+
 io.on("connection", (socket) => {
+    socket.on("chat:join", (payload, callback) => {
+        const groupId = payload?.groupId ? String(payload.groupId) : "";
+        const username = String(payload?.username || "").trim();
+
+        if (!groupId || !mongoose.Types.ObjectId.isValid(groupId) || username.length < 2) {
+            if (typeof callback === "function") {
+                callback({ error: "Valid group and username are required" });
+            }
+            return;
+        }
+
+        leaveCurrentGroup(socket);
+
+        socket.join(groupId);
+        socket.data.groupId = groupId;
+        socket.data.username = username;
+
+        if (!groupMembers.has(groupId)) {
+            groupMembers.set(groupId, new Map());
+        }
+        groupMembers.get(groupId).set(socket.id, {
+            userId: socket.user.id,
+            username
+        });
+
+        const members = getGroupMembersList(groupId);
+        io.to(groupId).emit("chat:members", { groupId, members });
+
+        if (typeof callback === "function") {
+            callback({ ok: true, members });
+        }
+    });
+
+    socket.on("chat:typing", (payload) => {
+        const groupId = payload?.groupId ? String(payload.groupId) : "";
+        const username = String(payload?.username || "").trim();
+        if (!groupId || !username) return;
+        socket.to(groupId).emit("chat:typing", { groupId, username });
+    });
+
+    socket.on("chat:stop_typing", (payload) => {
+        const groupId = payload?.groupId ? String(payload.groupId) : "";
+        const username = String(payload?.username || "").trim();
+        if (!groupId || !username) return;
+        socket.to(groupId).emit("chat:stop_typing", { groupId, username });
+    });
+
     socket.on("chat:send", async (payload, callback) => {
         try {
             const username = String(payload?.username || "").trim();
             const text = String(payload?.text || "").trim();
+            const groupId = payload?.groupId ? String(payload.groupId) : null;
 
             if (!username || username.length < 2 || username.length > 40) {
                 if (typeof callback === "function") {
@@ -94,13 +178,26 @@ io.on("connection", (socket) => {
                 return;
             }
 
+            if (groupId && !mongoose.Types.ObjectId.isValid(groupId)) {
+                if (typeof callback === "function") {
+                    callback({ error: "Invalid group ID" });
+                }
+                return;
+            }
+
             const saved = await Message.create({
                 user: socket.user.id,
+                group: groupId,
                 username,
                 text
             });
 
-            io.emit("chat:message", saved);
+            if (groupId) {
+                io.to(groupId).emit("chat:message", saved);
+                socket.to(groupId).emit("chat:stop_typing", { groupId, username });
+            } else {
+                io.emit("chat:message", saved);
+            }
 
             if (typeof callback === "function") {
                 callback({ ok: true, message: saved });
@@ -110,6 +207,10 @@ io.on("connection", (socket) => {
                 callback({ error: err.message || "Failed to send message" });
             }
         }
+    });
+
+    socket.on("disconnect", () => {
+        leaveCurrentGroup(socket);
     });
 });
 

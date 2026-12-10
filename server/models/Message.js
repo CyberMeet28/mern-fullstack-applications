@@ -7,6 +7,11 @@ const messageSchema = new mongoose.Schema(
             ref: "User",
             required: true
         },
+        group: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "ChatGroup",
+            default: null
+        },
         username: {
             type: String,
             required: [true, "Username is required"],
