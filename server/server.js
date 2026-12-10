@@ -14,6 +14,7 @@ const orderRoutes = require("./routes/orderRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const noteRoutes = require("./routes/noteRoutes");
 const contactRoutes = require("./routes/contactRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
@@ -47,6 +48,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/notes", noteRoutes);
 app.use("/api/contacts", contactRoutes);
+app.use("/api/profile", profileRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");

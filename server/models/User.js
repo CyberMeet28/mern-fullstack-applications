@@ -21,6 +21,26 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ["user", "admin"],
         default: "user"
+    },
+    phone: {
+        type: String,
+        default: "",
+        trim: true
+    },
+    location: {
+        type: String,
+        default: "",
+        trim: true
+    },
+    bio: {
+        type: String,
+        default: "",
+        trim: true,
+        maxlength: [400, "Bio cannot exceed 400 characters"]
+    },
+    avatar: {
+        type: String,
+        default: ""
     }
 }, { timestamps: true });
 
