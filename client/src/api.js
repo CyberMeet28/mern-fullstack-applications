@@ -8,7 +8,7 @@ export const SERVER_URL = rawUrl.endsWith("/api")
     : rawUrl;
 
 const api = axios.create({
-    baseURL: `${SERVER_URL}/api`
+  baseURL: "/api"
 });
 
 api.interceptors.request.use(config => {

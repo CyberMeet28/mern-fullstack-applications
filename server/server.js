@@ -43,7 +43,15 @@ const corsOriginValidator = (origin, callback) => {
     return callback(new Error("Not allowed by CORS"));
 };
 
-app.use(cors({ origin: corsOriginValidator }));
+app.use(cors({   origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://12zqttfz-5173.inc1.devtunnels.ms"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+ }));
 app.use(express.json());
 
 const uploadsDir = path.join(__dirname, "uploads");
