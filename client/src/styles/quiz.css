@@ -301,3 +301,26 @@
         transition: none !important;
     }
 }
+
+.quiz-toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.quiz-create-form {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quiz-create-form h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.quiz-create-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
