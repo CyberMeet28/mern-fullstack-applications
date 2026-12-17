@@ -40,6 +40,11 @@ import EventsPage from "./pages/EventsPage";
 import EventDetailPage from "./pages/EventDetailPage";
 import QuizPage from "./pages/QuizPage";
 import JobsPage from "./pages/JobsPage";
+import RecipesPage from "./pages/RecipesPage";
+import RecipeDetailPage from "./pages/RecipeDetailPage";
+import RecipeFormPage from "./pages/RecipeFormPage";
+import MyRecipesPage from "./pages/MyRecipesPage";
+import FavouriteRecipesPage from "./pages/FavouriteRecipesPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -246,6 +251,60 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <JobsPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes"
+                                element={
+                                    <ProtectedRoute>
+                                        <RecipesPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes/create"
+                                element={
+                                    <ProtectedRoute>
+                                        <RecipeFormPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes/edit/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <RecipeFormPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes/mine"
+                                element={
+                                    <ProtectedRoute>
+                                        <MyRecipesPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes/favourites"
+                                element={
+                                    <ProtectedRoute>
+                                        <FavouriteRecipesPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/recipes/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <RecipeDetailPage />
                                     </ProtectedRoute>
                                 }
                             />

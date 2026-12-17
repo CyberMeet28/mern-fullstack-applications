@@ -13,7 +13,8 @@ import {
     Star,
     CalendarCheck,
     HelpCircle,
-    Briefcase
+    Briefcase,
+    UtensilsCrossed
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -139,5 +140,16 @@ export const NEW_TASKS = [
         description: "Track job applications and interview status.",
         route: "/jobs",
         icon: Briefcase
+    }
+];
+
+export const ADVANCED_TASKS = [
+    {
+        number: "17",
+        title: "Recipe Sharing App",
+        topic: "Cloudinary & Ratings",
+        description: "Publish recipes, upload photos, rate dishes and save favourites.",
+        route: "/recipes",
+        icon: UtensilsCrossed
     }
 ];

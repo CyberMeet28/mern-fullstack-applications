@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Layers, LogOut, ArrowRight, ShieldCheck, User as UserIcon } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { EXISTING_TASKS, NEW_TASKS } from "../data/tasksCatalog";
+import { EXISTING_TASKS, NEW_TASKS, ADVANCED_TASKS } from "../data/tasksCatalog";
 import "../styles/home.css";
 
 function TaskCard({ task, variant, index }) {
@@ -246,6 +246,28 @@ function MainHome() {
                                     task={task}
                                     variant="new"
                                     index={idx + (showExisting ? EXISTING_TASKS.length : 0)}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {activeFilter === "all" && ADVANCED_TASKS.length > 0 && (
+                    <section className="home-section" aria-labelledby="section-advanced-heading">
+                        <div className="home-section-header">
+                            <h2 id="section-advanced-heading" className="home-section-title">
+                                <span>Advanced MERN Practicals</span>
+                                <span className="home-section-count">{ADVANCED_TASKS.length}</span>
+                            </h2>
+                        </div>
+
+                        <div className="home-new-grid">
+                            {ADVANCED_TASKS.map((task, idx) => (
+                                <TaskCard
+                                    key={task.number}
+                                    task={task}
+                                    variant="new"
+                                    index={idx + EXISTING_TASKS.length + NEW_TASKS.length}
                                 />
                             ))}
                         </div>

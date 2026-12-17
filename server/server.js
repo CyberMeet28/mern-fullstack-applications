@@ -25,6 +25,8 @@ const feedbackRoutes = require("./routes/feedbackRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const jobRoutes = require("./routes/jobRoutes");
+const recipeRoutes = require("./routes/recipeRoutes");
+const userRoutes = require("./routes/userRoutes");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -239,6 +241,8 @@ app.use("/api/feedback", feedbackRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/quiz", quizRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/recipes", recipeRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");

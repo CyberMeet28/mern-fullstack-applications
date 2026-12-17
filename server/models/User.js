@@ -41,7 +41,13 @@ const userSchema = new mongoose.Schema({
     avatar: {
         type: String,
         default: ""
-    }
+    },
+    favourites: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Recipe"
+        }
+    ]
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);
