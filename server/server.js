@@ -27,6 +27,9 @@ const quizRoutes = require("./routes/quizRoutes");
 const jobRoutes = require("./routes/jobRoutes");
 const recipeRoutes = require("./routes/recipeRoutes");
 const userRoutes = require("./routes/userRoutes");
+const providerRoutes = require("./routes/providerRoutes");
+const appointmentRoutes = require("./routes/appointmentRoutes");
+const { startReminderScheduler } = require("./services/reminderService");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -243,6 +246,8 @@ app.use("/api/quiz", quizRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/providers", providerRoutes);
+app.use("/api/appointments", appointmentRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");
@@ -258,6 +263,7 @@ mongoose.connect(process.env.MONGO_URI)
 
         server.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
+            startReminderScheduler();
         });
     })
     .catch(err => console.log(err.message));

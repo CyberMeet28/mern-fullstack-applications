@@ -45,6 +45,11 @@ import RecipeDetailPage from "./pages/RecipeDetailPage";
 import RecipeFormPage from "./pages/RecipeFormPage";
 import MyRecipesPage from "./pages/MyRecipesPage";
 import FavouriteRecipesPage from "./pages/FavouriteRecipesPage";
+import ProvidersPage from "./pages/ProvidersPage";
+import ProviderDetailPage from "./pages/ProviderDetailPage";
+import MyAppointmentsPage from "./pages/MyAppointmentsPage";
+import ProviderDashboardPage from "./pages/ProviderDashboardPage";
+import ProviderSetupPage from "./pages/ProviderSetupPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -305,6 +310,51 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <RecipeDetailPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/appointments"
+                                element={
+                                    <ProtectedRoute>
+                                        <ProvidersPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/appointments/providers/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <ProviderDetailPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/appointments/mine"
+                                element={
+                                    <ProtectedRoute>
+                                        <MyAppointmentsPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/appointments/provider"
+                                element={
+                                    <ProtectedRoute>
+                                        <ProviderDashboardPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/appointments/provider/setup"
+                                element={
+                                    <ProtectedRoute>
+                                        <ProviderSetupPage />
                                     </ProtectedRoute>
                                 }
                             />

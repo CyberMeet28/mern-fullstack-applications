@@ -14,7 +14,8 @@ import {
     CalendarCheck,
     HelpCircle,
     Briefcase,
-    UtensilsCrossed
+    UtensilsCrossed,
+    CalendarClock
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -151,5 +152,13 @@ export const ADVANCED_TASKS = [
         description: "Publish recipes, upload photos, rate dishes and save favourites.",
         route: "/recipes",
         icon: UtensilsCrossed
+    },
+    {
+        number: "19",
+        title: "Appointment Booking System",
+        topic: "Scheduling & Reminders",
+        description: "Browse providers, book time slots, reschedule and manage schedules.",
+        route: "/appointments",
+        icon: CalendarClock
     }
 ];
