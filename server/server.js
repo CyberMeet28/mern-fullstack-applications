@@ -32,7 +32,9 @@ const appointmentRoutes = require("./routes/appointmentRoutes");
 const { router: linkRoutes, handleRedirect } = require("./routes/linkRoutes");
 const jobPortalRoutes = require("./routes/jobPortalRoutes");
 const inventoryRoutes = require("./routes/inventoryRoutes");
+const boardRoutes = require("./routes/boardRoutes");
 const { startReminderScheduler } = require("./services/reminderService");
+const Board = require("./models/Board");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -226,6 +228,41 @@ io.on("connection", (socket) => {
         }
     });
 
+    socket.on("board:join", async (payload, callback) => {
+        try {
+            const boardId = payload?.boardId ? String(payload.boardId) : "";
+            if (!boardId || !mongoose.Types.ObjectId.isValid(boardId)) {
+                if (typeof callback === "function") callback({ error: "Invalid board ID" });
+                return;
+            }
+
+            const board = await Board.findById(boardId).select("ownerId members");
+            if (!board) {
+                if (typeof callback === "function") callback({ error: "Board not found" });
+                return;
+            }
+
+            const isMember =
+                board.ownerId.toString() === socket.user.id ||
+                (board.members || []).some(m => m.userId.toString() === socket.user.id);
+
+            if (!isMember) {
+                if (typeof callback === "function") callback({ error: "Not authorized for this board" });
+                return;
+            }
+
+            if (socket.data.boardRoom) {
+                socket.leave(socket.data.boardRoom);
+            }
+            const room = `board:${boardId}`;
+            socket.join(room);
+            socket.data.boardRoom = room;
+            if (typeof callback === "function") callback({ ok: true });
+        } catch (err) {
+            if (typeof callback === "function") callback({ error: err.message });
+        }
+    });
+
     socket.on("disconnect", () => {
         leaveCurrentGroup(socket);
     });
@@ -254,6 +291,7 @@ app.use("/api/appointments", appointmentRoutes);
 app.use("/api/links", linkRoutes);
 app.use("/api/portal", jobPortalRoutes);
 app.use("/api/inventory", inventoryRoutes);
+app.use("/api", boardRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");

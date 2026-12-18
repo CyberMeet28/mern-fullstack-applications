@@ -53,6 +53,7 @@ import ProviderSetupPage from "./pages/ProviderSetupPage";
 import ShortenerPage from "./pages/ShortenerPage";
 import JobPortalPage from "./pages/JobPortalPage";
 import InventoryPage from "./pages/InventoryPage";
+import BoardsPage from "./pages/BoardsPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -385,6 +386,24 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <InventoryPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/boards"
+                                element={
+                                    <ProtectedRoute>
+                                        <BoardsPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/boards/:id"
+                                element={
+                                    <ProtectedRoute>
+                                        <BoardsPage />
                                     </ProtectedRoute>
                                 }
                             />

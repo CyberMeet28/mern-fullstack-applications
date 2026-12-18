@@ -18,7 +18,8 @@ import {
     CalendarClock,
     Link2,
     Building2,
-    Receipt
+    Receipt,
+    Kanban
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -187,5 +188,13 @@ export const ADVANCED_TASKS = [
         description: "Manage SKU stock, generate GST PDF invoices and view sales reports.",
         route: "/inventory",
         icon: Receipt
+    },
+    {
+        number: "22",
+        title: "Project Management Tool",
+        topic: "Kanban & Socket.IO",
+        description: "Organize boards, lists and draggable cards with team collaboration.",
+        route: "/boards",
+        icon: Kanban
     }
 ];
