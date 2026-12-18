@@ -1,0 +1,130 @@
+.inv-shell {
+    --iv-ink: #1e293b;
+    --iv-muted: #64748b;
+    --iv-green: #047857;
+    --iv-green-soft: #d1fae5;
+    --iv-amber: #b45309;
+    --iv-amber-soft: #fef3c7;
+    --iv-border: #e2e8f0;
+    --iv-surface: #ffffff;
+}
+
+.inv-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inv-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.inv-tab-btn {
+    padding: 9px 16px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--iv-border);
+    background: var(--iv-surface);
+    color: var(--iv-ink);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.inv-tab-btn.is-active {
+    background: var(--iv-green);
+    border-color: var(--iv-green);
+    color: #ffffff;
+}
+
+.inv-card {
+    background: var(--iv-surface);
+    border: 1px solid var(--iv-border);
+    border-radius: var(--ui-radius-md);
+    padding: 20px;
+    box-shadow: var(--ui-shadow-sm);
+    animation: uiCardEnter 240ms var(--ui-ease-out) both;
+}
+
+.inv-grid-2 {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.inv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.inv-table-wrap {
+    overflow-x: auto;
+}
+
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inv-table th,
+.inv-table td {
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--iv-border);
+    font-size: 14px;
+}
+
+.inv-table th {
+    background: #f8fafc;
+    color: var(--iv-ink);
+    font-size: 13px;
+}
+
+.inv-stock-ok {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--iv-green-soft);
+    color: var(--iv-green);
+}
+
+.inv-stock-low {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--iv-amber-soft);
+    color: var(--iv-amber);
+}
+
+.inv-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14.5px;
+}
+
+.inv-summary-total {
+    border-top: 2px solid var(--iv-border);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+@media (max-width: 860px) {
+    .inv-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inv-card {
+        animation: none !important;
+    }
+}

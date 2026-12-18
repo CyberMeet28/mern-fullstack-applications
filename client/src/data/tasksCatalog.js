@@ -17,7 +17,8 @@ import {
     UtensilsCrossed,
     CalendarClock,
     Link2,
-    Building2
+    Building2,
+    Receipt
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -178,5 +179,13 @@ export const ADVANCED_TASKS = [
         description: "Browse providers, book time slots, reschedule and manage schedules.",
         route: "/appointments",
         icon: CalendarClock
+    },
+    {
+        number: "21",
+        title: "Inventory and Billing System",
+        topic: "GST & Transactions",
+        description: "Manage SKU stock, generate GST PDF invoices and view sales reports.",
+        route: "/inventory",
+        icon: Receipt
     }
 ];

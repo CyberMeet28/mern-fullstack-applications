@@ -52,6 +52,7 @@ import ProviderDashboardPage from "./pages/ProviderDashboardPage";
 import ProviderSetupPage from "./pages/ProviderSetupPage";
 import ShortenerPage from "./pages/ShortenerPage";
 import JobPortalPage from "./pages/JobPortalPage";
+import InventoryPage from "./pages/InventoryPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -375,6 +376,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <JobPortalPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/inventory"
+                                element={
+                                    <ProtectedRoute>
+                                        <InventoryPage />
                                     </ProtectedRoute>
                                 }
                             />
