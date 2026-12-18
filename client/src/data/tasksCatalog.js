@@ -19,7 +19,8 @@ import {
     Link2,
     Building2,
     Receipt,
-    Kanban
+    Kanban,
+    Utensils
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -196,5 +197,13 @@ export const ADVANCED_TASKS = [
         description: "Organize boards, lists and draggable cards with team collaboration.",
         route: "/boards",
         icon: Kanban
+    },
+    {
+        number: "23",
+        title: "Food Delivery App",
+        topic: "GeoJSON & Live Map",
+        description: "Discover nearby restaurants, order food and track deliveries live.",
+        route: "/food-delivery",
+        icon: Utensils
     }
 ];

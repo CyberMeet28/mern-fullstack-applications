@@ -54,6 +54,7 @@ import ShortenerPage from "./pages/ShortenerPage";
 import JobPortalPage from "./pages/JobPortalPage";
 import InventoryPage from "./pages/InventoryPage";
 import BoardsPage from "./pages/BoardsPage";
+import FoodDeliveryPage from "./pages/FoodDeliveryPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -404,6 +405,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <BoardsPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/food-delivery"
+                                element={
+                                    <ProtectedRoute>
+                                        <FoodDeliveryPage />
                                     </ProtectedRoute>
                                 }
                             />

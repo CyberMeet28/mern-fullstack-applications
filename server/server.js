@@ -33,8 +33,10 @@ const { router: linkRoutes, handleRedirect } = require("./routes/linkRoutes");
 const jobPortalRoutes = require("./routes/jobPortalRoutes");
 const inventoryRoutes = require("./routes/inventoryRoutes");
 const boardRoutes = require("./routes/boardRoutes");
+const foodRoutes = require("./routes/foodRoutes");
 const { startReminderScheduler } = require("./services/reminderService");
 const Board = require("./models/Board");
+const FoodOrder = require("./models/FoodOrder");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -263,6 +265,40 @@ io.on("connection", (socket) => {
         }
     });
 
+    socket.on("food:join", async (payload, callback) => {
+        try {
+            const orderId = payload?.orderId ? String(payload.orderId) : "";
+            if (!orderId || !mongoose.Types.ObjectId.isValid(orderId)) {
+                if (typeof callback === "function") callback({ error: "Invalid order ID" });
+                return;
+            }
+
+            const order = await FoodOrder.findById(orderId)
+                .populate("restaurantId", "ownerId")
+                .populate("riderId", "userId");
+
+            if (!order) {
+                if (typeof callback === "function") callback({ error: "Order not found" });
+                return;
+            }
+
+            const isAuthorized =
+                order.customerId.toString() === socket.user.id ||
+                order.restaurantId?.ownerId?.toString() === socket.user.id ||
+                order.riderId?.userId?.toString() === socket.user.id;
+
+            if (!isAuthorized) {
+                if (typeof callback === "function") callback({ error: "Not authorized to track this order" });
+                return;
+            }
+
+            socket.join(`food_order:${orderId}`);
+            if (typeof callback === "function") callback({ ok: true });
+        } catch (err) {
+            if (typeof callback === "function") callback({ error: err.message });
+        }
+    });
+
     socket.on("disconnect", () => {
         leaveCurrentGroup(socket);
     });
@@ -291,6 +327,7 @@ app.use("/api/appointments", appointmentRoutes);
 app.use("/api/links", linkRoutes);
 app.use("/api/portal", jobPortalRoutes);
 app.use("/api/inventory", inventoryRoutes);
+app.use("/api/food", foodRoutes);
 app.use("/api", boardRoutes);
 
 app.get("/", (req, res) => {
