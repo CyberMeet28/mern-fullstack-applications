@@ -34,6 +34,8 @@ const jobPortalRoutes = require("./routes/jobPortalRoutes");
 const inventoryRoutes = require("./routes/inventoryRoutes");
 const boardRoutes = require("./routes/boardRoutes");
 const foodRoutes = require("./routes/foodRoutes");
+const socialRoutes = require("./routes/socialRoutes");
+const { initRedis } = require("./config/redis");
 const { startReminderScheduler } = require("./services/reminderService");
 const Board = require("./models/Board");
 const FoodOrder = require("./models/FoodOrder");
@@ -132,6 +134,9 @@ const leaveCurrentGroup = (socket) => {
 };
 
 io.on("connection", (socket) => {
+    if (socket.user?.id) {
+        socket.join(`user:${socket.user.id}`);
+    }
     socket.on("chat:join", (payload, callback) => {
         const groupId = payload?.groupId ? String(payload.groupId) : "";
         const username = String(payload?.username || "").trim();
@@ -328,6 +333,7 @@ app.use("/api/links", linkRoutes);
 app.use("/api/portal", jobPortalRoutes);
 app.use("/api/inventory", inventoryRoutes);
 app.use("/api/food", foodRoutes);
+app.use("/api/social", socialRoutes);
 app.use("/api", boardRoutes);
 
 app.get("/", (req, res) => {
@@ -348,6 +354,7 @@ mongoose.connect(process.env.MONGO_URI)
         server.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
             startReminderScheduler();
+            initRedis();
         });
     })
     .catch(err => console.log(err.message));

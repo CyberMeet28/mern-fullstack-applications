@@ -55,6 +55,7 @@ import JobPortalPage from "./pages/JobPortalPage";
 import InventoryPage from "./pages/InventoryPage";
 import BoardsPage from "./pages/BoardsPage";
 import FoodDeliveryPage from "./pages/FoodDeliveryPage";
+import SocialPage from "./pages/SocialPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -414,6 +415,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <FoodDeliveryPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/social"
+                                element={
+                                    <ProtectedRoute>
+                                        <SocialPage />
                                     </ProtectedRoute>
                                 }
                             />

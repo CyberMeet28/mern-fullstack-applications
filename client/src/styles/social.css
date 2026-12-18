@@ -1,0 +1,109 @@
+.soc-shell {
+    --sc-ink: #0f172a;
+    --sc-muted: #64748b;
+    --sc-blue: #2563eb;
+    --sc-rose: #e11d48;
+    --sc-rose-soft: #ffe4e6;
+    --sc-border: #e2e8f0;
+    --sc-surface: #ffffff;
+}
+
+.soc-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.soc-card {
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--ui-radius-md);
+    padding: 18px;
+    box-shadow: var(--ui-shadow-sm);
+    margin-bottom: 16px;
+    animation: uiCardEnter 240ms var(--ui-ease-out) both;
+}
+
+.soc-post-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.soc-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.soc-media-grid img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--sc-border);
+}
+
+.soc-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--sc-border);
+    flex-wrap: wrap;
+}
+
+.soc-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--sc-border);
+    background: var(--sc-surface);
+    color: var(--sc-ink);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.soc-like-btn:hover {
+    transform: scale(1.04);
+}
+
+.soc-like-btn.is-liked {
+    background: var(--sc-rose-soft);
+    border-color: var(--sc-rose);
+    color: var(--sc-rose);
+}
+
+.soc-notif-item {
+    padding: 9px 10px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--sc-border);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.soc-notif-item.is-unread {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+@media (max-width: 860px) {
+    .soc-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .soc-card,
+    .soc-like-btn {
+        animation: none !important;
+        transition: none !important;
+    }
+}

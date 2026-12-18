@@ -20,7 +20,8 @@ import {
     Building2,
     Receipt,
     Kanban,
-    Utensils
+    Utensils,
+    Share2
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -205,5 +206,13 @@ export const ADVANCED_TASKS = [
         description: "Discover nearby restaurants, order food and track deliveries live.",
         route: "/food-delivery",
         icon: Utensils
+    },
+    {
+        number: "24",
+        title: "Social Media App",
+        topic: "Feed & Notifications",
+        description: "Follow users, share posts, like, comment and get live notifications.",
+        route: "/social",
+        icon: Share2
     }
 ];
