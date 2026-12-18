@@ -15,7 +15,8 @@ import {
     HelpCircle,
     Briefcase,
     UtensilsCrossed,
-    CalendarClock
+    CalendarClock,
+    Link2
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -145,6 +146,14 @@ export const NEW_TASKS = [
 ];
 
 export const ADVANCED_TASKS = [
+    {
+        number: "16",
+        title: "URL Shortener with Analytics",
+        topic: "QR & Click Stats",
+        description: "Shorten URLs with custom aliases, QR codes and daily click charts.",
+        route: "/shortener",
+        icon: Link2
+    },
     {
         number: "17",
         title: "Recipe Sharing App",

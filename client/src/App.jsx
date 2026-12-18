@@ -50,6 +50,7 @@ import ProviderDetailPage from "./pages/ProviderDetailPage";
 import MyAppointmentsPage from "./pages/MyAppointmentsPage";
 import ProviderDashboardPage from "./pages/ProviderDashboardPage";
 import ProviderSetupPage from "./pages/ProviderSetupPage";
+import ShortenerPage from "./pages/ShortenerPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -355,6 +356,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <ProviderSetupPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/shortener"
+                                element={
+                                    <ProtectedRoute>
+                                        <ShortenerPage />
                                     </ProtectedRoute>
                                 }
                             />
