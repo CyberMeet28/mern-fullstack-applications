@@ -16,7 +16,8 @@ import {
     Briefcase,
     UtensilsCrossed,
     CalendarClock,
-    Link2
+    Link2,
+    Building2
 } from "lucide-react";
 
 export const EXISTING_TASKS = [
@@ -161,6 +162,14 @@ export const ADVANCED_TASKS = [
         description: "Publish recipes, upload photos, rate dishes and save favourites.",
         route: "/recipes",
         icon: UtensilsCrossed
+    },
+    {
+        number: "18",
+        title: "Job Portal",
+        topic: "Recruiter & Candidate",
+        description: "Publish job openings, upload resumes and track hiring status.",
+        route: "/job-portal",
+        icon: Building2
     },
     {
         number: "19",

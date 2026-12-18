@@ -1,0 +1,179 @@
+.jp-shell {
+    --jp-ink: #0f172a;
+    --jp-slate: #334155;
+    --jp-muted: #64748b;
+    --jp-blue: #1d4ed8;
+    --jp-blue-soft: #eff6ff;
+    --jp-border: #e2e8f0;
+    --jp-surface: #ffffff;
+}
+
+.jp-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.jp-topbar {
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    border-radius: var(--ui-radius-md);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.jp-role-switch {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    background: #f1f5f9;
+    border-radius: var(--ui-radius-sm);
+}
+
+.jp-role-btn {
+    padding: 7px 14px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--jp-slate);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.jp-role-btn.is-active {
+    background: var(--jp-blue);
+    color: #ffffff;
+}
+
+.jp-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.jp-tab-btn {
+    padding: 8px 16px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--jp-border);
+    background: var(--jp-surface);
+    color: var(--jp-ink);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.jp-tab-btn.is-active {
+    background: var(--jp-ink);
+    border-color: var(--jp-ink);
+    color: #ffffff;
+}
+
+.jp-filter-bar {
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    border-radius: var(--ui-radius-md);
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 12px;
+}
+
+.jp-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.jp-card {
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    border-radius: var(--ui-radius-md);
+    padding: 20px;
+    box-shadow: var(--ui-shadow-sm);
+    animation: uiCardEnter 240ms var(--ui-ease-out) both;
+}
+
+.jp-job-item {
+    border: 1px solid var(--jp-border);
+    border-radius: var(--ui-radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.jp-job-item:hover {
+    border-color: var(--jp-blue);
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow-sm);
+}
+
+.jp-job-item.is-selected {
+    border-color: var(--jp-blue);
+    background: var(--jp-blue-soft);
+}
+
+.jp-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.jp-skill-tag {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--jp-slate);
+    font-weight: 500;
+}
+
+.jp-status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jp-status-open,
+.jp-status-hired {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.jp-status-closed,
+.jp-status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.jp-status-applied,
+.jp-status-shortlisted,
+.jp-status-interview {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+@media (max-width: 860px) {
+    .jp-filter-bar,
+    .jp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jp-card,
+    .jp-job-item {
+        animation: none !important;
+        transition: none !important;
+    }
+}

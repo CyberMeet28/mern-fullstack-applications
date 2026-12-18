@@ -47,7 +47,20 @@ const userSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "Recipe"
         }
-    ]
+    ],
+    portalRole: {
+        type: String,
+        enum: ["candidate", "recruiter"],
+        default: "candidate"
+    },
+    resumeUrl: {
+        type: String,
+        default: ""
+    },
+    resumePublicId: {
+        type: String,
+        default: ""
+    }
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);

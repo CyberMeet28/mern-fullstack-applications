@@ -51,6 +51,7 @@ import MyAppointmentsPage from "./pages/MyAppointmentsPage";
 import ProviderDashboardPage from "./pages/ProviderDashboardPage";
 import ProviderSetupPage from "./pages/ProviderSetupPage";
 import ShortenerPage from "./pages/ShortenerPage";
+import JobPortalPage from "./pages/JobPortalPage";
 
 import "./styles/design-system.css";
 import "./App.css";
@@ -365,6 +366,15 @@ function App() {
                                 element={
                                     <ProtectedRoute>
                                         <ShortenerPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/job-portal"
+                                element={
+                                    <ProtectedRoute>
+                                        <JobPortalPage />
                                     </ProtectedRoute>
                                 }
                             />

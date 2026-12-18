@@ -30,6 +30,7 @@ const userRoutes = require("./routes/userRoutes");
 const providerRoutes = require("./routes/providerRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
 const { router: linkRoutes, handleRedirect } = require("./routes/linkRoutes");
+const jobPortalRoutes = require("./routes/jobPortalRoutes");
 const { startReminderScheduler } = require("./services/reminderService");
 const Message = require("./models/Message");
 const errorHandler = require("./middleware/errorHandler");
@@ -250,6 +251,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/providers", providerRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/links", linkRoutes);
+app.use("/api/portal", jobPortalRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working");
